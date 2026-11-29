@@ -1,0 +1,58 @@
+name: Repository validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate catalog and metadata
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate manifest and skill files
+        run: python3 scripts/validate_repo.py
+
+      - name: Validate JSON, YAML files, and skill frontmatter
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          for path in sorted(Path(".").rglob("*.json")):
+              if ".git" not in path.parts:
+                  with path.open(encoding="utf-8") as file:
+                      json.load(file)
+                  print(f"Valid JSON: {path}")
+          PY
+
+          ruby - <<'RUBY'
+          require "yaml"
+
+          Dir.glob("**/*.{yml,yaml}").sort.each do |file|
+            YAML.parse_file(file)
+            puts "Valid YAML: #{file}"
+          end
+
+          Dir.glob("**/SKILL.md").sort.each do |file|
+            content = File.read(file, encoding: "UTF-8")
+            match = content.match(/\A---\s*\n(.*?)\n---\s*(?:\n|\z)/m)
+            abort "Missing or malformed YAML frontmatter: #{file}" unless match
+
+            metadata = YAML.safe_load(match[1], permitted_classes: [], aliases: false)
+            abort "Frontmatter must be a YAML mapping: #{file}" unless metadata.is_a?(Hash)
+            puts "Valid skill frontmatter: #{file}"
+          end
+          RUBY
