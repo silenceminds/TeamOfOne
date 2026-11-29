@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the quick start
+    url: https://github.com/silenceminds/TeamOfOne/blob/main/QUICKSTART.md
+    about: Installation and repository structure guidance.
