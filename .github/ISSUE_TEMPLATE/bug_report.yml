@@ -1,0 +1,30 @@
+name: Bug report
+about: Report a reproducible problem with a skill, installation, or repository metadata.
+title: "[Bug]: "
+labels: bug
+body:
+  - type: markdown
+    attributes:
+      value: Before filing, search existing issues and include only information that is safe to share publicly.
+  - type: input
+    id: location
+    attributes:
+      label: Skill or file
+      description: Which skill, file, or installation path is affected?
+      placeholder: e.g. 02-engineering-architecture/cto
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the exact steps and expected versus actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Agent/tool and version, operating system, and relevant configuration. Remove secrets.
+    validations:
+      required: false
