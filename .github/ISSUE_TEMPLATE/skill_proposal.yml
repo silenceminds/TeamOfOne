@@ -1,0 +1,26 @@
+name: Skill proposal
+about: Propose a new skill or an improvement to an existing one.
+title: "[Skill]: "
+labels: enhancement
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: User need
+      description: What recurring task or problem should this skill address?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed scope
+      description: Suggested role, department, inputs, outputs, and boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing skills considered
+      description: Which current skills are related, and why is a separate skill needed?
+    validations:
+      required: false
