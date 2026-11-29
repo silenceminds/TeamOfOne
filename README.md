@@ -1,5 +1,7 @@
 # TeamOfOne — 790 AI Agent Skills & Connected OPC Pipeline
 
+> **New here?** Start with the [Quick Start](QUICKSTART.md) for installation steps and a repository map.
+
 **Run a one-person company like an entire organization—with a conflict-free, chained agent pipeline.**
 
 **TeamOfOne** is a modular, open-format collection of **789 specialized AI agent skills** plus **1 Master Pipeline Orchestrator** (**790 `SKILL.md` files total**) organized across **15 directories**. Every agent shares the same `PIPELINE.md` and `pipeline-schema.json` handoff contract so multiple agents can work in a connected chain without arguing or overriding each other.
